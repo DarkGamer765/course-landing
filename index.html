@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Два пончика и чашка кофе | Спешелти кофейня</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☕</text></svg>">
+
+    <style>
+        /* --- Сброс стилей и Переменные --- */
+        :root {
+            --primary-brown: #4E342E;
+            --secondary-brown: #795548;
+            --accent-gold: #D4A373;
+            --cream-bg: #FAEDCD;
+            --white-soft: #FEFAE0;
+            --text-dark: #2C1810;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 70px; /* Отступ для плавной прокрутки, чтобы хедер не перекрывал контент */
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--cream-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden; /* Предотвращает горизонтальную прокрутку на моб. */
+        }
+
+        h1, h2, h3 {
+            font-family: 'Georgia', serif;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- Навигация (Sticky Header) --- */
+        header {
+            background-color: rgba(78, 52, 46, 0.95);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1rem 5%;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            height: 70px; /* Фиксированная высота для расчетов */
+            display: flex;
+            align-items: center;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: var(--accent-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            white-space: nowrap;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--white-soft);
+            font-weight: 500;
+            position: relative;
+            padding-bottom: 5px;
+            transition: var(--transition);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--accent-gold);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover, .nav-links a:active {
+            color: var(--accent-gold);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Мобильное меню (гамбургер) */
+        .menu-toggle {
+            display: none;
+            color: var(--white-soft);
+            font-size: 1.8rem;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        /* --- Главный экран (Hero) --- */
+        .hero {
+            height: 100vh;
+            min-height: 600px; /* Минимальная высота для мобильных */
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+                        url('https://images.unsplash.com/photo-1497935586351-b67a49e012bf?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 0 1rem;
+            margin-top: -70px; /* Компенсация высоты хедера */
+            padding-top: 70px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem); /* Адаптивный размер шрифта */
+            color: var(--white-soft);
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #ddd;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--accent-gold);
+            color: var(--primary-brown);
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            border: 2px solid var(--accent-gold);
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: transparent;
+            color: var(--accent-gold);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(212, 163, 115, 0.4);
+        }
+
+        /* --- Общие стили секций --- */
+        section {
+            padding: 4rem 5%;
+            scroll-margin-top: 70px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-brown);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '☕';
+            display: block;
+            font-size: 1.5rem;
+            margin-top: 10px;
+            opacity: 0.7;
+        }
+
+        /* --- О компании --- */
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .about-text {
+            flex: 1 1 400px; /* Растягивается, но не меньше 400px если есть место */
+        }
+
+        .about-image {
+            flex: 1 1 400px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: var(--transition);
+        }
+
+        /* --- Меню --- */
+        #menu {
+            background-color: var(--white-soft);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); /* Улучшенная адаптивность сетки */
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .menu-img {
+            height: 220px;
+            overflow: hidden;
+        }
+        
+        .menu-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .menu-info {
+            padding: 1.5rem;
+            text-align: center;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-info h3 {
+            color: var(--primary-brown);
+            font-size: 1.3rem;
+        }
+
+        .price {
+            display: inline-block;
+            background-color: var(--secondary-brown);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            margin-top: 15px;
+            font-weight: bold;
+            align-self: center;
+        }
+
+        /* --- Контакты --- */
+        .contact-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-card {
+            background: var(--white-soft);
+            padding: 2rem;
+            border-radius: 15px;
+            border: 1px solid #e0d4b9;
+            flex: 1 1 250px;
+            transition: var(--transition);
+        }
+
+        .map-container {
+            width: 100%;
+            height: 350px;
+            border-radius: 15px;
+            margin-top: 2rem;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--primary-brown);
+            color: var(--cream-bg);
+            text-align: center;
+            padding: 2rem 1rem;
+        }
+
+        /* =========================================
+           АДАПТИВНОСТЬ (Мобильные устройства)
+        ========================================= */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block; /* Показываем иконку меню */
+                z-index: 1001;
+            }
+
+            /* Скрываем ссылки по умолчанию на мобильных */
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%; /* Сдвигаем меню за пределы экрана */
+                height: 100vh;
+                width: 70%; /* Ширина шторки меню */
+                background-color: var(--primary-brown);
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+                transition: var(--transition);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.3);
+                padding-top: 60px;
+            }
+
+            /* Класс active добавляется через JS при клике */
+            .nav-links.active {
+                right: 0; /* Выезжает на экран */
+            }
+
+            .nav-links li {
+                margin: 1.5rem 0;
+            }
+
+            .nav-links a {
+                font-size: 1.5rem;
+                display: block;
+            }
+
+            .logo {
+                font-size: 1.1rem;
+            }
+
+            .hero {
+                 background-attachment: scroll; /* Отключаем параллакс на мобильных для производительности */
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .about-container {
+                gap: 1.5rem;
+            }
+            
+            .about-text, .about-image {
+                flex: 1 1 100%; /* На узких экранах блоки друг под другом */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <div class="logo">
+                🍩 Два Пончика & Кофе
+            </div>
+            <div class="menu-toggle">☰</div>
+            <ul class="nav-links">
+                <li><a href="#home" onclick="closeMenu()">Главная</a></li>
+                <li><a href="#about" onclick="closeMenu()">О нас</a></li>
+                <li><a href="#menu" onclick="closeMenu()">Меню</a></li>
+                <li><a href="#contact" onclick="closeMenu()">Контакты</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Идеальный кофе и сладкое настроение</h1>
+            <p>Начните свой день с ароматной чашки кофе и наших фирменных свежих пончиков.</p>
+            <a href="#menu" class="btn">Смотреть Меню</a>
+        </div>
+    </section>
+
+    <section id="about">
+        <h2 class="section-title">Наша История</h2>
+        <div class="about-container">
+            <div class="about-text">
+                <h3>Традиции вкуса и уюта</h3>
+                <p>«Два пончика и чашка кофе» — это больше, чем просто кофейня. Это место, где время замедляется. Мы начали свой путь с простой идеи: объединить лучший спешелти кофе в городе с самыми свежими, тающими во рту пончиками.</p>
+                <br>
+                <p>Мы используем только 100% арабику и готовим выпечку каждое утро по собственным рецептам. Уютная атмосфера, теплый свет и искренние улыбки бариста ждут вас каждый день.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?ixlib=rb-1.2.1&auto=format&fit=crop&w=1347&q=80" alt="Уютный интерьер кофейни">
+            </div>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2 class="section-title">Избранное Меню</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Капучино Крем-Брюле">
+                </div>
+                <div class="menu-info">
+                    <h3>Капучино Крем-Брюле</h3>
+                    <p>Нежная молочная пена, эспрессо и хрустящая карамельная корочка.</p>
+                    <span class="price">290 ₽</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1517701604599-bb29b5c7fa69?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Эспрессо Тоник">
+                </div>
+                <div class="menu-info">
+                    <h3>Эспрессо Тоник</h3>
+                    <p>Освежающий летний микс: двойной эспрессо, тоник, лайм и лед.</p>
+                    <span class="price">320 ₽</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1631403372479-60528dd30b0b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Сет пончиков">
+                </div>
+                <div class="menu-info">
+                    <h3>Сет «Классика»</h3>
+                    <p>Два фирменных пончика: один с шоколадной глазурью, второй с ванильной.</p>
+                    <span class="price">250 ₽</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="menu-img">
+                    <img src="https://images.unsplash.com/photo-1515823664811-0d395f57e746?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Матча Латте">
+                </div>
+                <div class="menu-info">
+                    <h3>Матча Латте</h3>
+                    <p>Японский зеленый чай высшего сорта на кокосовом или миндальном молоке.</p>
+                    <span class="price">300 ₽</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2 class="section-title">Ждем вас в гости</h2>
+        <div class="contact-container">
+            <div class="contact-card">
+                <h3>🕒 Время работы</h3>
+                <p>Будни: 08:00 - 21:00</p>
+                <p>Выходные: 10:00 - 22:00</p>
+            </div>
+            <div class="contact-card">
+                <h3>📍 Где нас найти</h3>
+                <p>ул. Уютная, д. 12</p>
+                <p>(Рядом с центральным парком)</p>
+            </div>
+            <div class="contact-card">
+                <h3>📞 Связь</h3>
+                <p>+7 (999) 123-45-67</p>
+                <p>hello@twodonuts.coffee</p>
+            </div>
+        </div>
+        
+        <div class="map-container">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2245.58374270774!2d37.6173!3d55.7558!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNTXCsDQ1JzIwLjkiTiAzN8KwMzcnMDIuMyJF!5e0!3m2!1sru!2sru!4v1625000000000!5m2!1sru!2sru" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2023 Спешелти кофейня «Два пончика и чашка кофе».</p>
+    </footer>
+
+    <script>
+        // Находим элементы в HTML
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navLinks = document.querySelector('.nav-links');
+
+        // Функция для открытия/закрытия меню по клику на гамбургер
+        menuToggle.addEventListener('click', () => {
+            // Переключаем класс 'active', который показывает/скрывает меню в CSS
+            navLinks.classList.toggle('active');
+            
+            // Меняем иконку с ☰ на ✕ при открытии
+            if (navLinks.classList.contains('active')) {
+                menuToggle.textContent = '✕';
+            } else {
+                menuToggle.textContent = '☰';
+            }
+        });
+
+        // Функция для закрытия меню при клике на любую ссылку (чтобы меню не оставалось висеть)
+        function closeMenu() {
+            if (navLinks.classList.contains('active')) {
+                navLinks.classList.remove('active');
+                menuToggle.textContent = '☰';
+            }
+        }
+    </script>
+
+</body>
+</html>
